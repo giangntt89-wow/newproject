@@ -1,0 +1,15 @@
+flowchart TD
+    A[Độc giả mở Hồ sơ cá nhân] --> B{Đã login vai trò Reader?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Hiển thị thông tin cá nhân và thống kê]
+    C --> D{Chọn thao tác}
+    D -- Cập nhật thông tin --> E[Nhập Tên, SĐT, Địa chỉ]
+    E --> F{Validate thông tin?}
+    F -- Không --> F1[Hiển thị lỗi validate] --> E
+    F -- Có --> G[Lưu hồ sơ]
+    G --> H[Thông báo cập nhật thành công]
+    D -- Đổi mật khẩu --> I[Nhập mật khẩu hiện tại và mật khẩu mới]
+    I --> J{Validate mật khẩu mới?}
+    J -- Không --> J1[Hiển thị lỗi mật khẩu] --> I
+    J -- Có --> K[Cập nhật mật khẩu]
+    K --> L[Thông báo đổi mật khẩu thành công]

@@ -1,0 +1,16 @@
+flowchart TD
+    A[Người dùng mở trang Danh sách sách] --> B[Tải danh sách mặc định]
+    B --> C[Hiển thị bảng: Tên, Tác giả, Năm, Thể loại, Có sẵn, Đang mượn]
+    C --> D{Người dùng thao tác?}
+    D -- Tìm kiếm --> E[Nhập từ khóa tên sách/tác giả]
+    E --> F[Apply search]
+    F --> C
+    D -- Lọc thể loại --> G[Chọn thể loại]
+    G --> H[Apply filter]
+    H --> C
+    D -- Sắp xếp --> I[Chọn tiêu chí A-Z/Mới nhất/Phổ biến]
+    I --> J[Apply sort]
+    J --> C
+    D -- Phân trang --> K[Chuyển trang]
+    K --> L[Tải 10 sách mỗi trang]
+    L --> C

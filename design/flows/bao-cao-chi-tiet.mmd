@@ -1,0 +1,19 @@
+flowchart TD
+    A[Admin/Librarian mở trang Báo cáo chi tiết] --> B{Đã login và đúng vai trò?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Chọn loại báo cáo]
+    C --> D{Loại báo cáo}
+    D -- Báo cáo Sách --> E[Tổng số sách, tình trạng, số lần mượn]
+    D -- Báo cáo Mượn Trả --> F[Số lần mượn/trả theo ngày/tháng/quý]
+    D -- Báo cáo Phạt --> G[Tổng doanh thu phạt, người nợ quá hạn]
+    D -- Báo cáo Sách Mất/Hư --> H[Danh sách sách cần thay thế]
+    E --> I[Chọn khoảng thời gian]
+    F --> I
+    G --> I
+    H --> I
+    I --> J[Lọc theo Ngày/Tuần/Tháng/Quý/Năm]
+    J --> K[Hiển thị kết quả báo cáo]
+    K --> L{Xuất CSV?}
+    L -- Không --> M[Kết thúc]
+    L -- Có --> N[Xuất file CSV]
+    N --> M

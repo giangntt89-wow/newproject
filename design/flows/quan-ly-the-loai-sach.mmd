@@ -1,0 +1,21 @@
+flowchart TD
+    A[Nhân viên mở trang Thể loại sách] --> B{Đã login vai trò Librarian?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Hiển thị bảng thể loại]
+    C --> D{Chọn thao tác}
+    D -- Sửa trực tiếp --> E[Chỉnh tên thể loại]
+    E --> F{Tên hợp lệ?\nKhông rỗng, <= 50}
+    F -- Không --> F1[Hiển thị lỗi] --> E
+    F -- Có --> G[Lưu thay đổi]
+    G --> C
+    D -- Thêm mới --> H[Click Thêm thể loại sách và nhập tên]
+    H --> I{Tên hợp lệ?\nKhông rỗng, <= 50}
+    I -- Không --> I1[Hiển thị lỗi] --> H
+    I -- Có --> J[Tạo thể loại mới]
+    J --> C
+    D -- Xóa --> K[Click Xóa]
+    K --> L{Có sách thuộc thể loại?}
+    L -- Có --> L1[Chặn xóa, hiển thị cảnh báo] --> C
+    L -- Không --> M[Xác nhận xóa]
+    M --> N[Xóa thể loại]
+    N --> C

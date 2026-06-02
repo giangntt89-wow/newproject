@@ -1,0 +1,9 @@
+flowchart TD
+    A[Admin/Librarian mở Dashboard] --> B{Đã login và đúng vai trò?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Hệ thống tổng hợp dữ liệu]
+    C --> D[Hiển thị tổng sách: Có sẵn/Đang mượn/Bị mất/Hư hỏng]
+    D --> E[Hiển thị tổng độc giả: Hoạt động/Vô hiệu hóa]
+    E --> F[Hiển thị tổng đơn mượn hôm nay]
+    F --> G[Hiển thị Top 5 sách phổ biến]
+    G --> H[Hiển thị danh sách độc giả nợ quá hạn]

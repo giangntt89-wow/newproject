@@ -1,0 +1,116 @@
+erDiagram
+    USERS {
+        uuid id PK
+        string email UK
+        string password_hash
+        string full_name
+        string phone
+        string address
+        UserRole role
+        UserStatus status
+        datetime email_verified_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    CATEGORIES {
+        uuid id PK
+        string name UK
+        datetime created_at
+        datetime updated_at
+    }
+
+    BOOKS {
+        uuid id PK
+        uuid category_id FK
+        string title
+        string author
+        string isbn UK
+        int publication_year
+        string description
+        int total_quantity
+        int available_quantity
+        int borrowed_quantity
+        int damaged_quantity
+        int lost_quantity
+        BookStatus status
+        int borrow_count
+        datetime created_at
+        datetime updated_at
+    }
+
+    BORROW_REQUESTS {
+        uuid id PK
+        uuid reader_id FK
+        uuid book_id FK
+        uuid approved_by FK
+        BorrowStatus status
+        date requested_at
+        date borrowed_at
+        date due_date
+        date returned_at
+        int borrow_days
+        boolean extended_once
+        string rejection_reason
+        datetime created_at
+        datetime updated_at
+    }
+
+    RETURN_REQUESTS {
+        uuid id PK
+        uuid borrow_request_id FK
+        uuid reader_id FK
+        uuid confirmed_by FK
+        ReturnStatus status
+        BookReturnCondition book_condition
+        string condition_note
+        datetime requested_at
+        datetime confirmed_at
+        datetime created_at
+        datetime updated_at
+    }
+
+    FINE_TYPES {
+        uuid id PK
+        string name UK
+        decimal amount
+        FineReason reason
+        date effective_date
+        boolean active
+        datetime created_at
+        datetime updated_at
+    }
+
+    FINES {
+        uuid id PK
+        uuid reader_id FK
+        uuid borrow_request_id FK
+        uuid return_request_id FK
+        uuid fine_type_id FK
+        uuid created_by FK
+        uuid payment_confirmed_by FK
+        FineStatus status
+        FineReason reason
+        decimal amount
+        string note
+        datetime fined_at
+        datetime payment_marked_at
+        datetime payment_confirmed_at
+        string payment_rejection_reason
+        datetime created_at
+        datetime updated_at
+    }
+
+    USERS ||--o{ BORROW_REQUESTS : "creates as reader"
+    USERS ||--o{ BORROW_REQUESTS : "approves or rejects"
+    CATEGORIES ||--o{ BOOKS : "classifies"
+    BOOKS ||--o{ BORROW_REQUESTS : "is borrowed in"
+    BORROW_REQUESTS ||--o| RETURN_REQUESTS : "has return request"
+    USERS ||--o{ RETURN_REQUESTS : "requests as reader"
+    USERS ||--o{ RETURN_REQUESTS : "confirms as librarian"
+    USERS ||--o{ FINES : "owes"
+    USERS ||--o{ FINES : "creates as librarian"
+    USERS ||--o{ FINES : "confirms payment"
+    BORROW_REQUESTS ||--o{ FINES : "can generate"
+    RETURN_REQUESTS ||--o{ FINES : "can generate"
+    FINE_TYPES ||--o{ FINES : "applies template"

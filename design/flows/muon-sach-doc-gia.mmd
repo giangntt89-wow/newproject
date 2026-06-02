@@ -1,0 +1,16 @@
+flowchart TD
+    A[Độc giả mở chi tiết sách] --> B{Đã login vai trò Reader?}
+    B -- Không --> B1[Chuyển tới Đăng nhập]
+    B -- Có --> C[Click Mượn sách]
+    C --> D{Sách còn sẵn > 0?}
+    D -- Không --> D1[Thông báo hết sách] --> Z[Kết thúc]
+    D -- Có --> E{Số sách đang mượn < 5?}
+    E -- Không --> E1[Thông báo vượt giới hạn mượn] --> Z
+    E -- Có --> F{Không có khoản phạt chưa thanh toán?}
+    F -- Không --> F1[Thông báo cần thanh toán phạt trước] --> Z
+    F -- Có --> G[Chọn thời hạn mượn]
+    G --> H{Thời hạn hợp lệ?\nMặc định 14, tối đa 30 ngày}
+    H -- Không --> H1[Hiển thị lỗi thời hạn] --> G
+    H -- Có --> I[Tạo đơn mượn trạng thái Chờ xác nhận]
+    I --> J[Thông báo tạo yêu cầu mượn thành công]
+    J --> Z

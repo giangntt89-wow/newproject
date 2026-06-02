@@ -1,0 +1,24 @@
+flowchart TD
+    A[Nhân viên mở Quản lý mượn trả tab Chờ xác nhận trả] --> B{Đã login vai trò Librarian?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Chọn yêu cầu trả]
+    C --> D[Nhận sách vật lý từ độc giả]
+    D --> E[Click Xác nhận trả]
+    E --> F{Chọn tình trạng sách}
+    F -- Bình thường --> G[Cập nhật đơn = Đã trả]
+    G --> H[Tăng sách có sẵn, giảm sách đang mượn]
+    H --> I[Hoàn tất]
+    F -- Hư hỏng --> J{Đã chọn mức phạt và ghi chú hợp lệ?}
+    J -- Không --> J1[Hiển thị lỗi validate] --> E
+    J -- Có --> K[Tạo phiếu phạt hư hỏng]
+    K --> L{Trả muộn?}
+    L -- Có --> M[Tạo thêm phiếu phạt trả muộn]
+    L -- Không --> N[Bỏ qua phạt trả muộn]
+    M --> O[Cập nhật đơn = Đã trả]
+    N --> O
+    O --> P[Hoàn tất]
+    F -- Mất --> Q{Đã chọn mức phạt và ghi chú hợp lệ?}
+    Q -- Không --> Q1[Hiển thị lỗi validate] --> E
+    Q -- Có --> R[Tạo phiếu phạt mất sách]
+    R --> S[Cập nhật đơn = Đã trả]
+    S --> T[Hoàn tất]

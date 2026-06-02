@@ -1,0 +1,18 @@
+flowchart TD
+    A[Người dùng mở trang Đăng ký] --> B[Nhập Email, Tên, Mật khẩu, Confirm mật khẩu]
+    B --> C{Submit form}
+
+    C --> D{Email hợp lệ?}
+    D -- Không --> D1[Hiển thị lỗi Email không hợp lệ] --> B
+    D -- Có --> E{Tên hợp lệ?\nKhông rỗng, <= 50 ký tự}
+    E -- Không --> E1[Hiển thị lỗi Tên không hợp lệ] --> B
+    E -- Có --> F{Mật khẩu hợp lệ?\n8-16 ký tự}
+    F -- Không --> F1[Hiển thị lỗi Mật khẩu không hợp lệ] --> B
+    F -- Có --> G{Confirm mật khẩu hợp lệ?\nKhông rỗng và trùng mật khẩu}
+    G -- Không --> G1[Hiển thị lỗi Confirm mật khẩu không khớp] --> B
+    G -- Có --> H[Tạo tài khoản]
+
+    H --> I[Đặt trạng thái tài khoản = Chờ xác nhận]
+    I --> J[Gửi email xác nhận tài khoản]
+    J --> K[Thông báo đăng ký thành công,\nkiểm tra email để xác nhận]
+    K --> L[Kết thúc]

@@ -1,0 +1,18 @@
+flowchart TD
+    A[Độc giả mở trang Lịch sử mượn sách] --> B{Đã login vai trò Reader?}
+    B -- Không --> B1[Chuyển tới Đăng nhập]
+    B -- Có --> C[Tải danh sách đơn mượn theo trạng thái]
+    C --> D[Hiển thị: Chờ xác nhận, Đang mượn, Quá hạn, Đã trả, Bị từ chối]
+    D --> E{Thao tác}
+    E -- Lọc trạng thái --> F[Chọn trạng thái lọc]
+    F --> G[Hiển thị kết quả lọc]
+    G --> D
+    E -- Xem lý do từ chối --> H[Mở chi tiết lý do]
+    H --> D
+    E -- Xin trả sách --> I[Tạo yêu cầu trả cho đơn Đang mượn]
+    I --> J[Chuyển sang luồng Yêu Cầu Trả Sách]
+    E -- Gia hạn --> K{Đơn chưa hết hạn và chưa gia hạn?}
+    K -- Không --> K1[Ẩn/Vô hiệu nút Gia hạn] --> D
+    K -- Có --> L[Gia hạn thêm 7 ngày]
+    L --> M[Cập nhật trạng thái và hạn trả]
+    M --> D

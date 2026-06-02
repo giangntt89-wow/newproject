@@ -1,0 +1,10 @@
+flowchart TD
+    A[Nhân viên click Thêm Sách Mới] --> B{Đã login vai trò Librarian?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Nhập thông tin sách]
+    C --> D{Validate dữ liệu?}
+    D -- Không --> D1[Hiển thị lỗi từng trường] --> C
+    D -- Có --> E[Lưu sách vào database]
+    E --> F[Đặt trạng thái sách = Có sẵn]
+    F --> G[Thông báo Thêm sách thành công]
+

@@ -1,0 +1,11 @@
+flowchart TD
+    A[Người dùng mở chi tiết sách từ danh sách] --> B[Tải thông tin sách]
+    B --> C[Hiển thị: Tên, Tác giả, ISBN, Năm, Mô tả, tồn kho]
+    C --> D{Vai trò là Librarian?}
+    D -- Có --> E[Hiển thị thêm lịch sử mượn]
+    D -- Không --> F[Ẩn lịch sử mượn]
+    E --> G{Vai trò là Reader và muốn mượn?}
+    F --> G
+    G -- Có --> H[Click Mượn sách]
+    H --> I[Chuyển sang luồng Mượn Sách Độc Giả]
+    G -- Không --> J[Kết thúc xem chi tiết]

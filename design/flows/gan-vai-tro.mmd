@@ -1,0 +1,9 @@
+flowchart TD
+    A[Quản lý viên mở Danh sách người dùng] --> B{Đã login vai trò Admin?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Chọn người dùng cần gán vai trò]
+    C --> D[Chọn vai trò Reader/Librarian/Admin]
+    D --> E{Vai trò hợp lệ?}
+    E -- Không --> E1[Hiển thị lỗi] --> D
+    E -- Có --> F[Cập nhật vai trò người dùng]
+    F --> G[Thông báo gán vai trò thành công]

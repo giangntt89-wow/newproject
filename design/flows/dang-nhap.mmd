@@ -1,0 +1,15 @@
+flowchart TD
+    A[Mở trang Đăng nhập] --> B[Nhập Email và Mật khẩu]
+    B --> C{Submit form}
+    C --> D{Email hợp lệ?}
+    D -- Không --> D1[Hiển thị lỗi Email] --> B
+    D -- Có --> E{Mật khẩu hợp lệ?\nKhông rỗng, 8-16 ký tự}
+    E -- Không --> E1[Hiển thị lỗi Mật khẩu] --> B
+    E -- Có --> F[Xác thực tài khoản]
+    F --> G{Thông tin đúng?}
+    G -- Không --> G1[Thông báo đăng nhập thất bại] --> B
+    G -- Có --> H[Tạo session JWT hết hạn 24h]
+    H --> I{Vai trò người dùng}
+    I -- Reader --> J[Chuyển tới Dashboard độc giả]
+    I -- Librarian --> K[Chuyển tới Dashboard nhân viên]
+    I -- Admin --> L[Chuyển tới Dashboard quản lý]

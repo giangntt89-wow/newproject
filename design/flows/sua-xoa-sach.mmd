@@ -1,0 +1,15 @@
+flowchart TD
+    A[Nhân viên mở chi tiết sách] --> B{Đã login vai trò Librarian?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C{Chọn thao tác}
+    C -- Sửa --> D[Click Sửa và chỉnh thông tin]
+    D --> E{Validate dữ liệu?}
+    E -- Không --> E1[Hiển thị lỗi] --> D
+    E -- Có --> F[Lưu cập nhật sách]
+    F --> G[Thông báo cập nhật thành công]
+    C -- Xóa --> H[Click Xóa]
+    H --> I[Xác nhận xóa]
+    I --> J{Có đơn mượn hoạt động?}
+    J -- Có --> J1[Chặn xóa, thông báo lý do] --> C
+    J -- Không --> K[Xóa sách]
+    K --> L[Thông báo xóa thành công]

@@ -1,0 +1,14 @@
+flowchart TD
+    A[Quản lý viên mở trang Danh sách người dùng] --> B{Đã login vai trò Admin?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Tải danh sách: Email, Tên, Vai trò, Ngày tham gia, Trạng thái]
+    C --> D{Thao tác}
+    D -- Tìm kiếm --> E[Nhập email/tên]
+    E --> F[Apply search]
+    F --> C
+    D -- Lọc vai trò --> G[Chọn vai trò]
+    G --> H[Apply filter]
+    H --> C
+    D -- Kích hoạt/Vô hiệu hóa --> I[Chọn tài khoản và đổi trạng thái]
+    I --> J[Cập nhật trạng thái tài khoản]
+    J --> C

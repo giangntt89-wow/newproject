@@ -1,0 +1,11 @@
+flowchart TD
+    A[Độc giả vào Lịch sử mượn sách] --> B[Chọn sách đang mượn]
+    B --> C[Click Xin trả sách]
+    C --> D[Hiển thị modal xác nhận]
+    D --> E{Độc giả xác nhận?}
+    E -- Không --> E1[Hủy thao tác] --> Z[Kết thúc]
+    E -- Có --> F{Đã tồn tại yêu cầu trả chờ xác nhận cho đơn này?}
+    F -- Có --> F1[Thông báo đã có yêu cầu chờ xác nhận] --> Z
+    F -- Không --> G[Tạo yêu cầu trả trạng thái Chờ xác nhận]
+    G --> H[Thông báo mang sách tới thư viện để xác nhận]
+    H --> Z

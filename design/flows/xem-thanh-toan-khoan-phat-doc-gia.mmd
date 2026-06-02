@@ -1,0 +1,9 @@
+flowchart TD
+    A[Độc giả mở trang Khoản phạt] --> B{Đã login vai trò Reader?}
+    B -- Không --> B1[Chuyển tới Đăng nhập]
+    B -- Có --> C[Hiển thị danh sách phiếu phạt và trạng thái]
+    C --> D[Chọn phiếu Chưa thanh toán]
+    D --> E[Thực hiện chuyển khoản ngân hàng]
+    E --> F[Click Đã thanh toán]
+    F --> G[Cập nhật phiếu phạt = Chờ xác nhận]
+    G --> H[Thông báo chờ nhân viên xác nhận]

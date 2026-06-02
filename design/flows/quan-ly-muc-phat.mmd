@@ -1,0 +1,18 @@
+flowchart TD
+    A[Quản lý viên mở trang Mức phạt] --> B{Đã login vai trò Admin?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Hiển thị bảng mức phạt]
+    C --> D{Chọn thao tác}
+    D -- Sửa trực tiếp --> E[Chỉnh tên, số tiền, ngày phạt]
+    E --> F{Validate hợp lệ?}
+    F -- Không --> F1[Hiển thị lỗi] --> E
+    F -- Có --> G[Lưu chỉnh sửa]
+    G --> C
+    D -- Thêm mới --> H[Click Thêm mức phạt và nhập thông tin]
+    H --> I{Validate hợp lệ?}
+    I -- Không --> I1[Hiển thị lỗi] --> H
+    I -- Có --> J[Tạo mức phạt mới]
+    J --> C
+    D -- Xóa --> K[Click Xóa]
+    K --> L[Xóa mức phạt]
+    L --> C

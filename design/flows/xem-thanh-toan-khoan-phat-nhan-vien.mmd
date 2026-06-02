@@ -1,0 +1,13 @@
+flowchart TD
+    A[Nhân viên mở trang Khoản phạt] --> B{Đã login vai trò Librarian?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Xem danh sách phiếu phạt chưa thanh toán/chờ xác nhận]
+    C --> D[Xem chi tiết phiếu phạt]
+    D --> E{Số tiền/thông tin thanh toán hợp lệ?}
+    E -- Có --> F[Click Đã thanh toán]
+    F --> G[Cập nhật phiếu phạt = Đã thanh toán]
+    G --> H[Thông báo xác nhận thành công]
+    E -- Không --> I[Từ chối thanh toán]
+    I --> J[Nhập lý do từ chối]
+    J --> K[Cập nhật phiếu phạt = Từ chối, lưu lý do]
+    K --> L[Thông báo từ chối]

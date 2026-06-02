@@ -1,0 +1,15 @@
+flowchart TD
+    A[Nhân viên mở danh sách đơn mượn chờ xác nhận] --> B{Đã login vai trò Librarian?}
+    B -- Không --> B1[Chuyển tới Đăng nhập/403]
+    B -- Có --> C[Chọn 1 đơn mượn]
+    C --> D{Thao tác}
+    D -- Xác nhận --> E[Click Xác nhận]
+    E --> F[Cập nhật đơn mượn = Đã mượn]
+    F --> G[Giảm số lượng sách có sẵn]
+    G --> H[Thông báo xác nhận thành công]
+    D -- Từ chối --> I[Click Từ chối]
+    I --> J[Nhập lý do từ chối]
+    J --> K{Lý do hợp lệ?\nBắt buộc}
+    K -- Không --> K1[Hiển thị lỗi lý do] --> J
+    K -- Có --> L[Cập nhật đơn = Bị từ chối và lưu lý do]
+    L --> M[Thông báo từ chối thành công]
